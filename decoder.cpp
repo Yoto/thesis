@@ -268,7 +268,11 @@ F_8 Term::function(Point p) {
 		return a;
 	}
 	// 点P_23=(1:0:0) すなわち無限遠点での項の値を定義
+	// z_7 = x^2 y は(1:0:0)で値1をとる. それ以外のz_u (uはnongap, u≠0)は(1:0:0)を零点にもつ.
 	if (p.z == 0) {
+		if (u == 7) {
+			return a;
+		}
 		return 0;
 	}
 
@@ -285,6 +289,7 @@ F_8 Term::function(Point p) {
 	case 2:
 		lambda = 5;
 		k = k - 1;
+		break;
 	case -2:
 		lambda = 7;
 		k = k - 3;
@@ -298,11 +303,11 @@ F_8 Term::function(Point p) {
 	// z_u = z_{lambda} (z_3)^k なのでlambdaの値で処理を分岐
 	switch (lambda) {
 	case 0:
-		return y_power(p.y, k);
+		return a * y_power(p.y, k);
 	case 7:
-		return p.x * p.x * p.y * y_power(p.y, k);
+		return a * p.x * p.x * p.y * y_power(p.y, k);
 	case 5:
-		return p.x * p.y * y_power(p.y, k);
+		return a * p.x * p.y * y_power(p.y, k);
 	}
 }
 
@@ -707,7 +712,7 @@ Differential Differential::operator *(Term term)
 		l1 = l1 - 3;
 		break;
 	case -1:
-		lambda2 = 5;
+		lambda1 = 5;
 		l1 = l1 - 2;
 		break;
 	}
@@ -1094,8 +1099,9 @@ set<int> generate_B(set<int> delta)
 		th++;
 	}
 
-	//deltaの最大元未満の数について判定して無限集合を集合Bと閾値thに分割する
-	for (i=0; i<max_delta; i++) {
+	//deltaの最大元以下の数について判定して無限集合を集合Bと閾値thに分割する
+	// (deltaが空集合の場合もi=0が判定されるように i<=max_delta とする)
+	for (i=0; i<=max_delta; i++) {
 		flag = 1;
 		if (InLambda(i)) {
 			flag = 0;
@@ -1389,7 +1395,7 @@ int main()
 				//----------------------------------------------
 				//\psi _m(c)を生成
 				//----------------------------------------------
-				psi[m].insert(make_pair(c, psi[m-1][m-c] * (F_8(1)/alpha[m-c])));
+				psi[m].insert(make_pair(c, phi[m-1][m-c] * (F_8(1)/alpha[m-c])));
 			}
 
 			// 表示
@@ -1529,7 +1535,7 @@ int main()
 				// g と psi2(論文中では\psi)を生成
 				//----------------------------------------------------------------------------------
 				g = G[m-1][c] * Term(1, b);
-				psi2 = (psi[m-1][c] * Term(1, b)).truncation(m-s);
+				psi2 = (psi[m-1][c] * Term(1, b)).truncation(m-t);
 
 				//----------------------------------------------------------------------------------
 				// F_m(t) と phim(t) を生成
