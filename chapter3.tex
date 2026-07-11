@@ -1,0 +1,357 @@
+(1変数)代数関数体における基礎的な理論について述べる.ここで用いられている表記は概ね\cite{Stichtenoth}に基づくものである.
+\section{付値と素点}
+
+\begin{Def}
+$K$を体, $x$を$K$上超越的な任意の元とする. $K$の$x$による超越拡大$K(x)$を$K$上の有理関数体という. $K(x)$の有限次代数拡大体$F/K$を$K$上の代数関数体(又は単に関数体)という.
+\end{Def}
+
+\begin{Def}
+次の2つの2つの性質をみたす環$\mathcal{O}$を関数体$F/K$の付値環という.
+\begin{itemize}
+\item[i)] $K \subsetneqq \mathcal{O} \subsetneqq F$
+\item[ii)] 任意の $z\in F$に対して $z \in \mathcal{O}$又は$z^{-1} \in \mathcal{O}$.
+\end{itemize}
+\end{Def}
+
+\begin{Prop}
+$\mathcal{O}$を関数体$F/K$の付値環とするとき,以下が成り立つ.
+\begin{itemize}
+\item[i)]  $\mathcal{O}$ は局所環であり, 唯一の極大イデアル$P = \mathcal{O} \setminus \mathcal{O}^*$をもつ. ($\mathcal{O}^*$は$\mathcal{O}$の単元全体)
+\item[ii)] $0$でない元$z \in F$に対して $z \in \mathcal{O} \Leftrightarrow z \notin \mathcal{O}$
+\end{itemize}
+\end{Prop}
+
+\begin{Theo}
+$\mathcal{O}$ を関数体$F/K$の付値環, $P$をその唯一の極大イデアルとすると,以下が成り立つ.
+\begin{itemize}
+\item[i)] $P$ は単項イデアルである.
+\item[ii)] もし$P = t \mathcal{O}$ならば任意の$0$でない元$z \in F$はある$n \in \mathbb{Z}$と$u\in \mathcal{O}^*$をもちいて$z=t^n u$と一意的に表現できる.
+\item[iii)]$\mathcal{O}$は単項イデアル整域である.特に$P = t \mathcal{O}$で${0} \neq I \subset \mathcal{O}$ならば$I = t^n \mathcal{O}, n\in \mathbb{N}$である.
+\end{itemize}
+\end{Theo}
+
+\begin{Def}
+関数体$F/K$の素点$P$とはある付値環$\mathcal{O}$の極大イデアルのことをいう. 任意の$P = t \mathcal{O}$をみたす元$t \in \mathcal{O}$を$P$の素元という. $F/K$の素点の集合を$\mathbb{P}_F$と書く.
+\end{Def}
+
+また, 付値環$\mathcal{O}$の極大イデアルを$P$とすると, $\mathcal{O}$は$P$によって以下のように一意的に定まる. $\mathcal{O} = \{ z \in F | z^{-1} \notin P\} $. よって$\mathcal{O}$を$\mathcal{O}_P$と書き, $\mathcal{O}_P$を$P$の付値環とよぶ.
+
+\begin{Def}
+関数体$F/K$の離散付値とは以下の性質をみたす写像$v : F \rightarrow \mathbb{Z}\cup \{ \infty \} $のことをいう. $x, y, z \in F$として
+\begin{itemize}
+\item[i)] $v(x) = \infty \Leftrightarrow x = 0$
+\item[ii)] 任意の$x, y \in F$に対して$v(xy) = v(x) + v(y)$
+\item[iii)] 任意の$x, y \in F$に対して$v(x+y) \geq min\{ v(x), v(y)\} $
+\item[iv)] $v(z) = 1$をみたす元$z \in F$が存在する.
+\item[v)] 任意の$0$でない元$a \in K$に対して$v(a) = 0$ 
+\end{itemize}
+\end{Def}
+
+\begin{Def}
+任意の素点$P$に対して$v_p : F \rightarrow \mathbb{Z}\cup \{ \infty\} $を以下のように関連付ける. $P$の素元を$t$とすると任意の$0$でない元$z \in F$に対して$z = t^n u, u\in \mathcal{O}^{*}$と一意的に表現できる. $v_P(z) := n, v_P(0) = \infty$と定義する.
+\end{Def}
+
+\begin{Def}
+$P \in \mathbb{P}_F, z \in F$とする.
+\begin{itemize}
+\item[i)] $F_P := \mathcal{O}_P / P$を$P$の剰余類体という. このとき$z\in F$を$z(P) := z \bmod P$に移す写像を$P$に関する剰余類写像という.
+\item[ii)] $P$の次数$deg \; P$を次のように定義する. $deg \; P := [F_P: K]$
+\end{itemize}
+\end{Def}
+
+\paragraph{} $deg \; P = 1$のとき$[F_P: K] = 1$より$F_P = K$である.そのとき剰余類写像は$F$から$K\cup {\infty}$への写像となり, $z \in F$を
+\begin{eqnarray*}
+ z := \left\{  
+\begin{array}{ccc}
+  \mathbb{P} _F & \rightarrow & K \cup \{ \infty \} \\
+  P & \mapsto & z(P)
+ \end{array}\right.
+\end{eqnarray*}
+
+という写像としてみることができる.ここで$z \in \mathcal{O}_P$ならば$z(P) \in K$であり, $z^{-1} \in \mathcal{O}_P$ならば$z(P) = \infty$である.
+\begin{Def}
+$z \in F, P \in \mathbb{P}_F$とする.そのとき, $v_P(z) > 0$なる$P$を$z$の零点とよぶ.また, $v_P(z) < 0$なる$P$を$z$の極とよぶ. また$v_P(z) = m > 0$ならば$P$は$z$の$m$位の零点とよび, $v_P(z) = m < 0$ならば$m$位の極とよぶ.
+\end{Def}
+
+\section{因子}
+
+\begin{Def}
+素点の形式的な有限和を因子とよぶ. よって$D$を因子とすると
+\[
+ D = \sum _{P \in \mathbb{P}_F} n_P P  \qquad n_P \in \mathbb{Z} 
+\]
+と表せる.ここでほとんどすべてのPに対し$n_P = 0$である.また$D$の台$supp \; D$を
+\[
+ supp D = \{ P \in \mathbb{P}_F | n_P \neq 0\}
+\]
+と定義する.更に, $v_P(D) := n_P$と定義して
+\[
+ D = \sum _{P \in \mathbb{P}_F} v_P(D) P
+\]
+とも書く.
+\end{Def}
+
+\begin{Def}
+因子の全体の集合は加法群になる.それを$\mathcal{D}_F$と書く.
+2つの因子$D = \sum n_P P$と$D' = \sum {n'}_P P$の和は係数$n_P$毎の和で定義する.
+\[
+ D + D' = \sum _{\mathbb{P}_F} (n_P + {n'}_P) P
+\]
+\end{Def}
+
+\begin{Def}
+因子の大小関係を以下で定義する.すべての$P \in \mathbb{P}_F$に関して
+\[
+ D_1 \leq D_2 \Leftrightarrow v_P(D_1) \leq v_P(D_2)
+\]
+また,因子の次数$deg \; D$を
+\[
+ deg \; D = \sum _{P \in \mathbb{P}_F} v_P(D) \cdot deg \; P
+\]
+と定義する.
+\end{Def}
+
+\begin{Def}
+$0$でない元$x \in F$に対して$x$の因子$(x)$を以下で定義する.
+\[
+ (x) = \sum_{P \in \mathbb{P}_F} v_P(x) P
+\]
+この$F$の元の因子を主因子という.
+\end{Def}
+また,付値の定義より$x \in K \Leftrightarrow (x) = 0$となる.
+
+\begin{Def}
+$0$でない元$x \in F$に対して$x$の零因子$(x)_0$と極因子$(x)_{\infty}$を以下で定義する.
+\begin{align*}
+ (x)_0 &:= \sum _{P\in \mathbb{P}_F , v_P(x)>0} v_P(x) P \\
+ (x)_{\infty } &:= \sum _{P\in \mathbb{P}_F , v_P(x)<0} (-v_P(x)) P
+\end{align*}
+\end{Def}
+
+\begin{Def}
+集合
+\[
+ \mathcal{P}_F := \{ (x) \; | \; 0 \neq x \in F \}
+\]
+を主因子群という.これは$\mathcal{D}_F$の部分群となる.実際$0$でない2つの元$x, y \in F$に対して
+\[
+ (x) + (y) = \sum _{P \in \mathbb{P}_F} v_P(x) P + \sum _{P \in \mathbb{P}_F} v_P(y) P = \sum _{P \in \mathbb{P}_F} v_P(xy) P = (xy)
+\]
+となっている.また,その剰余類群
+\[
+ \mathcal{C}_F := \mathcal{D}_F / \mathcal{P}_F
+\]
+を因子類群という.
+\end{Def}
+
+\begin{Def}
+2つの因子$D, D' \in \mathcal{D}_F$が因子類群で同値であるとき
+\[
+ D \sim D'
+\]
+と書く.このとき,ある$0 \neq x \in F$に対して
+\[
+ D = D' + (x)
+\]
+となっている.
+\end{Def}
+
+\begin{Def}
+因子$A\in \mathcal{D}_F$に対して集合$\mathcal{L}(A)$を以下で定義する.
+\[
+ \mathcal{L}(A) := \{ x \in F| (x) \geq -A \} \cup \{ 0 \}
+\]
+\end{Def}
+
+\paragraph{} $\mathcal{L} (A)$は$K$上のベクトル空間となる.その次元を$dim \; A$と書く.
+
+\begin{Lem}
+2つの因子$A, A' \in \mathcal{D}_F$が同値であるとき, $\mathcal{L} (A) \simeq \mathcal{L} (A)$となる.
+\end{Lem}
+
+\begin{Def}
+$F/K$の種数$g$を以下で定義する.
+\[
+ g := max\{ deg\; A - dim \; A + 1 | A \in \mathcal{D}_F \}
+\]
+\end{Def}
+
+\begin{Def}
+$P\in \mathbb{P}_F $とする.　このとき整数$n \geq 0$は$(x)_{\infty } = nP$となる$x \in F$が存在するとき極位数(pole number あるいはnon gap)という.またそのような$x$が存在しない時存在しないとき$n$を空隙数(gap numberあるいは単にgap)という.
+\end{Def}
+
+\begin{Def}
+ $P$の極位数の集合は加法的半群$\mathbb{N}$の部分半群となる.この極位数の集合を$P$の{\rm Weierstrass}半群という.
+ \label{Def:Weirestrass semigroup}
+\end{Def}
+
+\begin{Lem}
+空隙数は以下のように特徴付けることが出来る.$P \in \mathbb{P}_F$とすると
+\[
+ n がPの空隙数 \Leftrightarrow \mathcal{L} ((n-1)P) = \mathcal{L} (nP)
+\]
+\end{Lem}
+
+\begin{Theo}[Weierstrass Gap Theorem]
+$F/K$を種数$g >0$をもつ関数体, $P$を1次の素点とする.そのとき, ちょうど$g$個の$P$の空隙数 $i_1 < \cdots < i_g$が存在して
+\[
+ i_1 = 1 \qquad かつ \qquad i_g \leq 2g-1
+\]
+をみたす.
+\label{Th:Weierstrass}
+\end{Theo}
+
+\section{微分}
+
+\begin{Def}
+$M$を$F$上の加群とする.$K$線形写像$\delta : F \rightarrow M $が以下の性質を満足するとき, $\delta $は$F/K$の微分作用素という.任意の$u,v\in F$に対して
+\[
+ \delta (u \cdot v) = u \cdot \delta (v) + v \cdot \delta (u)
+\]
+\end{Def}
+
+\begin{Prop}
+$x\in F$を$F/K$の分離元,　$N\supseteq F$をある体とすると, $\delta (x) =1$を満たす$F/K$の微分作用素$\delta : F \rightarrow N$が一意に存在する.
+\end{Prop}
+
+\begin{Def}
+$x$を$F/K$の分離元とする. $\delta _x (x) = 1$を満たす$F/K$の微分作用素$\delta _x : F \rightarrow F$を$x$に関する微分作用素という.
+\end{Def}
+
+\begin{Def}
+${\rm Der} _F := \{\eta : F \rightarrow F \; | \; \eta はF/Kの微分作用素 \}$とおく. $\eta _1, \eta _2 \in {\rm Der}_F, z, u \in F$に対して
+\begin{align*}
+ (\eta _1 + \eta _2)(z) & := \eta _1 (z) + \eta _2 (z) \\
+ (u \cdot \eta _1)(z) & := u \cdot \eta _1(z)
+\end{align*}
+と定義すれば${\rm Der}_F$は$F-$加群となる.この${\rm Der}_F$を$F/K$の微分作用素の加群という.
+\end{Def}
+
+\begin{Prop}
+$x$を$F/K$の分離元とする. 任意の微分作用素$\eta$に対して$\eta = \eta (x) \delta _x$となる.また, ${\rm Der}_F$は1次元$F-$加群である.
+\end{Prop}
+
+\begin{Def}
+集合$Z := \{ (u, x) \in F \times F \; | \; x は分離元\}$に以下の同値関係を定義する.
+\[
+ (u, x) \sim (v, y) : \Leftrightarrow v = u \cdot \delta _y(x)
+\]
+このとき, $(u, x)$の同値類を$u \; dx$と書き$F/K$の微分とよぶ.また, $(1, x)$の同値類を単に$dx$と書く.
+\end{Def}
+
+\begin{Def}
+集合$\Delta _F$を以下で定義する.
+\[
+ \Delta _F := \{ u \; dx \; | \; u \in F, x \in F は分離元\}
+\]
+$\Delta _F$は$F/K$の全ての微分の集合である.
+\end{Def}
+
+\begin{Prop}
+$z$を分離元とする. このとき$dz \neq 0$であり,さらに全ての$\omega \in \Delta _F$の元は$\omega = u \; dz$と一意的に書ける.よって$\Delta _F$は1次元$F-$加群となる.
+\end{Prop}
+
+\begin{Def}
+$\Delta _F$が1次元$F-$加群であることより, $\omega _1 , \omega _2 \in F$の商$\omega _1 / \omega _2$を以下のように定義することが出来る. $\omega _2 \neq 0$として
+\[
+ u = \frac{\omega _1}{\omega _2} : \Leftrightarrow \omega _1 = u \omega _2.
+\]
+\end{Def}
+
+\paragraph{} 特に$z \in F$が分離元で$y \in F$のとき,
+\[
+ \delta _x (y) = \frac{dy}{dx}
+\]
+となる.また,微分の同値類の定義より
+\[
+ u\; dx = v \; dy \Leftrightarrow v = u \cdot \frac{dx}{dy} \Leftrightarrow u = v \cdot \frac{dy}{dx}
+\]
+が従う.
+
+\section{P進完備化と留数}
+
+\begin{Def}
+$P$を$F/K$の素点とする. $F$の付値$v_P$に関する完備化を$F$の$P$進完備化という.また,$F$を完備化をを$\hat{F} _P$と書く.
+\end{Def}
+
+\begin{Theo}
+$P \in \mathbb{P} _F$を1次の素点, $t$を$P$の素元とすると, 任意の元$z \in \hat{F} _P$は
+\[
+ z = \sum ^{\infty } _{i=n} a_i t^i \qquad n \in \mathbb{Z} かつ a_i \in K
+\]
+と一意的にかける.これを$z$の$t$に関する$P$進展開とよぶ.
+\end{Theo}
+
+\begin{Prop}
+ $P \in \mathbb{P} _F$を1次の素点, $t$を$P$の素元とする. このとき$z \in F$の$P$進展開を$z = \sum ^{\infty } _{i = n} a_i t^i (a_i \in K)$とすると,
+\[
+ \frac{dz}{dt} = \sum ^{ \infty } _{i=n} i a_i t^{i-1}
+\]
+が成り立つ.
+\end{Prop}
+
+\begin{Def}
+ $P \in \mathbb{P} _F$を1次の素点, $t$を$P$の素元とする. このとき$z \in F$の$P$進展開を$z = \sum ^{\infty } _{i = n} a_i t^i (a_i \in K)$とするとき, $P$と$t$に関する留数$res _{P,t} (z)$を以下で定義する.
+\[
+ res _{P, t}(z) := a_{-1}
+\]
+\end{Def}
+
+\begin{Prop}
+ $s, t \in F$を$P$の素元とする.そのとき任意の$z \in F$に対して
+\[
+ res _{P, s}(z) = res _{P, t} \left( z \cdot \frac{ds}{dt} \right)
+\]
+が成り立つ.
+\label{res}
+\end{Prop}
+
+\begin{Def}
+$\omega \in \Delta _F$を微分, $P \in \mathbb{P}_F$を1次の素点とする.そのとき$P$の素元$t$を用いて$\omega = u \; dt , u \in F$と書くことができる.このとき, $P$における$\omega$の留数を以下で定義する.
+\[
+ res _{P} (\omega ) = res _{P, t} (u)
+\]
+\end{Def}
+
+\paragraph{} 微分の留数の定義は$P$の素元の取り方によらない.実際上の命題より
+\[
+ res _{P, s}(z) = res _{P, t} \left( z \cdot \frac{ds}{dt} \right) = res _{P, t} (u).
+\]
+
+\begin{Theo}[留数定理]
+$F/K$を代数的閉体上の代数関数体, $\omega \in \Delta _F $を$F/K$の微分とする.そのとき,ほとんど全ての$P \in \mathbb{P} _F$に対して$res _P(\omega) = 0$であり,かつ
+\[
+ \sum _{P \in \mathbb{P} _F} res _{P} (\omega) = 0
+\]
+が成り立つ.
+\end{Theo}
+
+\begin{Def}
+$\omega \in \Delta _F$を$F/K$の微分, $P \in \mathbb{P} _F$を$F/K$の素点とする.このとき$P$の素元を$t$とすれば$\omega = z \; dt$と書くことが出来る.このとき素点$P$における付値$v_P(\omega )$と因子$(\omega)$を以下のように定義する.
+\[
+ v_P(\omega ) := v_P(z) \qquad  (\omega) := \sum _{P \in \mathbb{P}_F} v_P(\omega) \cdot P.
+\]
+このとき, $F$の元と同じように$v_P(\omega ) > 0$なら$P$は$\omega$の零点であるといい,$v_P(\omega) < 0$ならば$P$は$\omega$の極であるという.
+\end{Def}
+
+\begin{Lem}
+\begin{itemize}
+\item[i)] 微分$\omega$の付値$v_P(\omega)$の値は$P$の素元$t$の取り方によらず決まる.
+\item[ii)] 微分の因子を微分因子もしくは正準因子とよぶ.全ての微分因子は同じ因子類に属する.
+\end{itemize}
+\end{Lem}
+
+\begin{Def}
+因子$A \in \mathcal{D}_F$に対して集合$\Omega _F (A)$を以下で定義する.
+\[
+ \Omega _F (A) := \{ \omega \in \Delta _F \; | \; (\omega) \geq A \}
+\]
+\end{Def}
+
+\begin{Theo}[Riemann-Roch]
+$F/K$を代数関数体, $g$をその種数, $W$を$F/K$の正準因子とするとき,任意の$A \in \mathcal{D} _F$に対して以下が成り立つ.
+\[
+ dim \; A = deg \; A + 1 - g + dim \; (W -A).
+\]
+ここで$dim \; (W-A)$の値は$W$の取り方によらない. また$dim(W -A)$は$A$のindex of specialityとよばれ$i(A)$と書かれることもある.
+\end{Theo}

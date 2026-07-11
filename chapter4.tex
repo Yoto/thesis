@@ -1,0 +1,82 @@
+\paragraph
+{}ここでは前章で定義された概念を用いて幾何的Goppa符号の定義と性質について述べる.まず準備としていくつかの記号を定める.これらの記号は以後同じ意味を持つものとする.
+
+\begin{itemize}
+\item[i)] $\mathbb{F}_q$を位数$q$の有限体とする.この体を$K$とおく.
+\item[ii)] $F/K$を種数$g$の代数関数体とする.
+\item[iii)] $P_1, \cdots P_n$を$F/ \mathbb{F}_q$の相異なる1次の素点とする.また, 付値$v_{P_k}$を$v_k$,留数$res_{P_k}$を$res _k$と略す.
+\item[iv)] 因子$D \in \mathcal{D}_F$を$D = P_1 + P_2 + \cdots + P_n$とおく.
+\item[v)] 因子$G \in \mathcal{D}_F$を$suppG \cap suppD = \emptyset$をみたす因子とする.
+\end{itemize}
+
+\begin{Def}
+幾何的{\rm Goppa}符号を以下で定義する.
+\[
+ C_{\Omega} (D, G) := \{ (res_{1}(\omega ), res_{2}(\omega ), \cdots , res_{n}(\omega ) )\; | \; \omega \in \Omega _F(G-D) \}
+\]
+\end{Def}
+
+\begin{Theo}
+$C_{\Omega} (D, G)$を$[n, k, d]$符号とすると,
+\[
+ k = i(G-D) - i(G) , \qquad d \geq deg \; G - (2g-2)
+\]
+が成り立つ.また$deg \; G > 2g -2$ならば$k = i(G-D) \geq n + g - 1 - deg \; G$である.更に, $2g-2 < deg \; G < n$ならば
+\[
+ k = n + g -1 - deg \; G
+\]
+である.
+\label{Th:parameter}
+\end{Theo}
+
+また, もう1つの形式の幾何的Goppa符号を以下で定義する.
+
+\begin{Def}
+\[
+ C_{\mathcal{L}} (D, G) := \{ (x(P_1), x(P_2), \cdots , x(P_n)) \; | \; x \in \mathcal{L} (G) \}
+\]
+\end{Def}
+
+この形式は以下の定理によって最初に与えた定義と同等であることが示される.
+
+\begin{Theo}
+\[
+ C_{\Omega} (D, G) = C_{\mathcal{L}} (D, H)
+\]
+をみたす因子$H$が存在する.
+\end{Theo}
+
+\paragraph{} これら2つ形式の幾何的Goppa符号$C_{\mathcal{L}} (D, G)$と$C_{\Omega} (D, G)$は互いの双対となる.すなわち
+
+\begin{Theo}
+\[
+ C_{\mathcal{L}} (D, G) = C_{\Omega} (D, G)^{\perp}.
+\]
+\label{Th:perp}
+\end{Theo}
+
+\begin{Def}[シンドローム]
+$f \in F/\mathbb{F}_q$, $a \in \mathbb{F}_q^n$とする.このとき, $f$と$a=(a_1, \cdots, a_n)$のシンドローム$S_a(f)$を以下で定義する.
+\[
+ S_a(f) = \sum _{k=1} ^ n a_k f(P_k).
+\]
+\end{Def}
+
+\begin{Col}$C_{\Omega }(D, G)$の符号語を$c=(c_1, \cdots , c_n) \in C_{\Omega }(D, G)$, エラーベクトルを$e = (e_1, \cdots , e_n) \in \mathbb{F}_q ^n$, 受信語$r = (r_1, \cdots , r_n) \in \mathbb{F}_q ^n$を$ r = c +e = (c_1+e_1, \cdots , c_n + e_n)$とおく. $f \in C_{\mathcal{L}} (D, G)$とすると定理{\rm \ref{Th:perp}}より$S_c(f) = 0$が成り立つ.すなわち受信語$r$に対して
+\[
+ S_r(f) = \sum _{k=1}^n r_k f(P_k) = \sum _{k=1}^n c_k f(P_k) + \sum _{k=1}^n e_k f(P_k) = S_c(f) + S_e(f) = S_e(f)
+\]
+となる,
+\end{Col}
+
+\paragraph{}このシンドロームの性質によって受信語からエラーの情報だけを抽出することができる.
+
+\begin{Def}[1点符号]
+$Q$を$P_1, \cdots , P_n$のいずれとも異なる1次の素点とする.このとき, $G=mQ ( m \in \mathbb{N})$の形の幾何的\rm{Goppa}符号,つまり
+\[
+ C_{\Omega } (D, mQ)
+\]
+を$1$点符号という.
+\end{Def}
+
+\paragraph{}この1点符号の重要な性質はその双対$C_{\mathcal{L}} (D, mQ)$に用いられている$\mathcal{L}(mQ)$の構造が, $Q$のWeierstrass半群(定義\ref{Def:Weirestrass semigroup})を調べることによって具体的に把握できることでる.それゆえ,この符号に対する復号アルゴリズムが多数の研究者によって研究されている.次章に述べるO'Sullivanのアルゴリズムもその$1$つである.

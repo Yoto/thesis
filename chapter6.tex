@@ -1,0 +1,156 @@
+\section{Klein quarticのある点における空隙数とWeierstrass半群について} 
+
+\paragraph{} $K$上の射影空間において$X^3 Y + Y^3 Z + Z^3 X = 0$によって定義される曲線をKlein quarticという. この曲線は体の標数が$7$でなければ滑らかな曲線,すなわち特異点を持たない曲線となる.体$K$を完全体とし,射影空間上に3点$O = [0:0:1], P=[1:0:0], Q=[0:1:0]$をとると, $X, Y, Z$の因子は$(X) =3O + Q, (Y) = 3P + O, (Z) = 3Q + P$となる.ここで$x = X/Z,. y = Y/Z$,すなわち$Z=1$としてアフィン平面内の曲線として考えると,曲線の方程式は$f = x^3 y + y^3 + x = 0$となる. $K$を完全体とし, $F$を$K$の有理関数体の$f=0$による拡大とすると, $F/K$は関数体となり,その種数は$3$となる.また$x$と$y$の積によって生成される元の因子を考えると
+\begin{align*}
+(x) & = 3O - 2Q -P \\
+(y) & = 2P + O -3Q \\
+(xy) & = 4O + P -5Q \\
+(x^2) & = 6O -4Q -2P \\
+(y^2) & = 4P + 2O -6Q \\
+(x^2y) & = 7O -7Q \\
+(xy^2) &= 3P + 7O - 8Q \\
+\end{align*}
+となり,一般には
+\[
+ (x^i y^j) = (3i + j) O + (2j-i) P  - (2i + 3j) Q
+\]
+となる.よって点$Q$にのみ極を持つ元の集合を$R$とおくと, $R$は$y, xy, x^2y$によって生成される. ゆえに定理\ref{Th:Weierstrass}によって$Q$の空隙数は$1,2,4$となり,また$Q$はこれ以外の空隙数を持たない. よって$Q$のWeierstrass半群$\Lambda $は$\Lambda = \langle 3, 5, 7 \rangle = \{ 0, 3, 5, 6, 7, 8, \cdots \} $となる.
+
+\section{級数展開}
+\paragraph{} Klein quarticの種数は$3$であるから,補題\ref{Le:gamma}をみたすように$\gamma $と$\lambda _i, (i=0, \cdots \gamma -1)$をとると, $\gamma = 3, \lambda _0 = 0, \lambda _1 = 7, \lambda _2 = 5$となる.そこで定理\ref{Th:series}をみたすように$\{ z_u\} _{u \in \mathbb{Z}}$と$\{ \zeta _v \} _{v \in \mathbb{Z}}$を以下のように定める. 
+\begin{align*}
+z_{\gamma } & = z_3 = y \\
+z_{\lambda _0} & = z_0  = 1 \\
+z_{\lambda _1} & = z_7 = x^2 y \\
+z_{\lambda _2} & =  z_5  = xy 
+\end{align*}
+とおく,そして一般に
+\[
+z_u = z_{\lambda _i} z_3 ^k \qquad (u = \lambda _i + 3k) 
+\]
+とする.更に$f_x dx + f_y dy = 0$より$\omega _0 = -dx / (3y^2 + x^3) = dy / (3 x^2 y + 1)$として
+\begin{align*}
+\zeta _{\lambda _0 - \gamma } & = \zeta _{-3} = -(x^2 y + 1)\omega _0 \\
+\zeta _{\lambda _1 - \gamma } & = \zeta _{4} = - \omega _0 \\
+\zeta _{\lambda _2 - \gamma } & = \zeta _{2} = - x\omega _0 
+\end{align*}
+とおく, そして一般に
+\[
+ \zeta _v = \zeta _{\lambda _i - \gamma } z_{\gamma } ^{-l-1} \qquad (v = \lambda _i + 3l)
+\]
+とする.
+
+\section{積の計算}
+\ref{computable}節の準備と仮定において, 積$z_w z_v$と$z_w \zeta _v$の級数展開が計算可能であるとされていた.それらが前節の$\{z_u \} _{u \in \mathbb{Z}}$と$\{ \zeta _u\} _{u \in \mathbb{Z}}$によって実際にどのような形となるかを示す.
+
+\subsection{$z_w z_v$の級数展開}
+
+\subsubsection{$w \bmod 3 = 0$又は$v \bmod 3 = 0$の場合}
+$w \bmod 3 = 0$としても一般性を失わない. このとき
+\[
+ z_w z_v = z_{v +w}.
+\]
+
+\subsubsection{$w \bmod 3 = 1$かつ$v \bmod 3 = 1$の場合}
+$w = 7 + 3k, v = 7 + 3l$として
+\[
+ z_w z_v = z_{7+3k} z_{7+3l} = - z_{5+3(k+l+3)} - z_{7+3(k+l)}.
+\]
+
+\subsubsection{$w \bmod 3 = 2$かつ$v \bmod 3 = 2$の場合}
+$w = 5 + 3k, v = 5 + 3l$として
+\[
+ z_w z_v = z_{5 + 3k} z_{5 +3k} = z_{7+3(k+l+1)}.
+\]
+
+\subsubsection{$w \bmod 3 = 1$かつ$v \bmod 3 = 2$又は$w \bmod 3 = 2$かつ$v \bmod 3 = 1$の場合}
+$w \bmod 3 = 1$かつ$v \bmod 3 = 2$としても一般性を失わない.よって $w = 7 + 3k, v = 5 + 3l$として
+\[
+ z_w z_v = z_{7+3k} z_{5+3l} = -z_{3(k+l+4)} - z_{5+3(k+l)}.
+\]
+
+\subsection{$z_w \zeta _v$の級数展開}
+
+\subsubsection{$w \bmod 3 = 0$の場合}
+\[
+ z_w \zeta _v = \zeta _{v -w}
+\]
+
+\subsubsection{$w \bmod 3 = 1$かつ$v \bmod 3 = 0$の場合}
+$w = 7 + 3k, v = 3l$として
+\[
+ z_w \zeta _v =  -\zeta _{5 + 3(l -k -4)}.
+\]
+
+\subsubsection{$w \bmod 3 = 1$かつ$v \bmod 3 = 1$の場合}
+$w = 7 + 3k, v = 7 + 3l$として
+\[
+ z_w \zeta _v = \zeta _{3(l - k)} - \zeta _{7+3(l - k)}.
+\]
+
+\subsubsection{$w \bmod 3 = 1$かつ$v \bmod 3 = 2$の場合}
+$w = 7 + 3k, v = 5 + 3l$として
+\[
+ z_w \zeta _v = z_{7+3k} \zeta _{5+3l} = -\zeta _{5+3(l-k)}  - \zeta _{7+3(l-k-3)}.
+\]
+
+\subsubsection{$w \bmod 3 = 2$かつ$v \bmod 3 = 0$の場合}
+$w = 5 + 3k, v = 3l$として
+\[
+ z_w \zeta _v = z_{5+3k} \zeta _{3l} = - \zeta _{7 + 3(l-k-4)}.
+\]
+
+\subsubsection{$w \bmod 3 = 2$かつ$v \bmod 3 = 1$の場合}
+$w = 5 + 3k, v = 7 + 3l$として
+\[
+ z_w \zeta _v = z_{5+3k} \zeta _{7+3l} = \zeta _{5 + 3(l-k-1)}.
+\]
+
+\subsubsection{$w \bmod 3 = 2$かつ$v \bmod 3 = 2$の場合}
+$w = 5 + 3k, v = 5 + 3l$として
+\[
+ z_w \zeta _v = z_{5+3k} \zeta _{5+3l} = \zeta _{3(l-k)}  - \zeta _{7+3(l-k)}
+\]
+
+\section{$\mathbb{F}_8$上のKlein quarticを用いた1点符号}
+
+\paragraph{} $\mathbb{F}_8$を$\mathbb{F}_2$上の多項式$X^3 + X + 1$の根$\alpha $を用いて拡大した体とする.有限体は完全体である.また$\mathbb{F}_2$の標数は$2$なので$\mathbb{F}_8$上のKlein quarticは特異点を持たない.よって$\mathbb{F}_8$の有理関数体のKlein quartic $x^3y + y^3 + x=0$による拡大体を$F$とすると, $F/\mathbb{F}_8$は関数体となる. $F$は以下に示す$23$個の$1$次の素点を持つ.ただし,以下では$1$次の素点を$\mathbb{F}_8$有理点の形で書いている. 
+
+\begin{align*}
+P_{1}&= (1 , \alpha  ) \\
+P_{2}&= (1 , \alpha ^2 ) \\
+P_{3}&= (1 , \alpha ^2+\alpha  ) \\
+P_{4}&= (\alpha   ,1) \\
+P_{5}&= (\alpha  , \alpha ^2 ) \\
+P_{6}&= (\alpha  , \alpha ^2+1 ) \\
+P_{7}&= (\alpha +1 , \alpha +1 ) \\
+P_{8}&= (\alpha +1 , \alpha ^2 ) \\
+P_{9}&= (\alpha +1 , \alpha ^2+\alpha +1 ) \\
+P_{10}&= (\alpha ^2 ,1 ) \\
+\end{align*}
+
+\begin{align*}
+P_{11}&= (\alpha ^2 , \alpha ^2+\alpha  ) \\
+P_{12}&= (\alpha ^2 , \alpha ^2+\alpha +1 ) \\
+P_{13}&= (\alpha ^2+1 , \alpha +1 ) \\
+P_{14}&= (\alpha ^2+1 , \alpha ^2+1 ) \\
+P_{15}&= (\alpha ^2+1 , \alpha ^2+\alpha  ) \\
+P_{16}&= (\alpha ^2+\alpha  ,1 ) \\
+P_{17}&= (\alpha ^2+\alpha  , \alpha  ) \\
+P_{18}&= (\alpha ^2+\alpha  , \alpha +1 ) \\
+P_{19}&= (\alpha ^2+\alpha +1 , \alpha  ) \\
+P_{20}&= (\alpha ^2+\alpha +1 , \alpha ^2+1 ) \\
+P_{21}&= (\alpha ^2+\alpha +1 , \alpha ^2+\alpha +1 ) \\
+P_{22}&= P \\
+P_{23}&= O = (0, 0) 
+\end{align*}
+
+\paragraph{} 上の$1$次の素点を用いて
+\[
+ C(m) = C_{\Omega } (P_1 + \cdots + P_{23} , mQ)
+\]
+と定義すると, $C(m)$は$1$点符号となる.また定理\ref{Th:parameter}によって$4 < m <23$ならば$C(m)$は$[23, 25-m, \geq m-4]$符号となる.すなわち$C(m)$は長さ$23$,次元$25-m$,最小距離$d(C(m)) \geq m-4$という値を持つ.
+
+\section{まとめ}
+実際に復号を行うために上の例における関数や微分,またその和や積等の演算,あるいは関数の(無限遠点を含む)素点での値や有限体$\mathbb{F} _8$における演算等を計算機に実装した.そして$m=22$として$C(22)$におけるエラーベクトル$e$に対応するerror locaterイデアル$I_e$の生成を試みたが,プログラム,あるいは前述の計算のどこかに不備があり,正しい値を算出することが出来なかった.
+また定理\label{Th:evaluation}を用いてエラーの値を算出する方法を,計算機上に実装することも出来なかった.これらは今後の課題である.\\

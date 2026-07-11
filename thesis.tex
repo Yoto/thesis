@@ -1,0 +1,45 @@
+\documentclass[]{ltjsreport}
+\usepackage{amsmath, amsfonts, amssymb}
+
+\newtheorem{Def}{定義}[chapter]
+\newtheorem{Prop}[Def]{命題}
+\newtheorem{Theo}[Def]{定理}
+\newtheorem{Lem}[Def]{補題}                                                          
+\newtheorem{Col}[Def]{系}
+
+\renewcommand{\jsParagraphMark}{}
+\renewcommand{\bibname}{参考文献}
+\newcommand{\myspan}{{\rm span} \:}
+\newcommand{\fail}{{\rm fail} \:}
+
+\input{title}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+
+\chapter{緒論}
+\input{chapter1}
+
+\chapter{符号}
+\input{chapter2}
+
+\chapter{代数関数体}
+\input{chapter3}
+
+\chapter{幾何的Goppa符号}
+\input{chapter4}
+
+\chapter{O'Sullivanのアルゴリズム}
+\input{chapter5}
+
+\chapter{Klein quarticによる例}
+\input{chapter6}
+
+\input{acknowledgments}
+\input{bibliography}
+
+\end{document}

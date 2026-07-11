@@ -1,0 +1,342 @@
+\paragraph{注意} 以下では$K$を完全体, $F/K$を$2$変数の代数関数体(すなわち滑らかな曲線の方程式による$K$の有理関数体の拡大体)とする.
+
+\paragraph{} この章ではこれは\cite{O'Sullivan}において述べられたO'Sullivanのアルゴリズムについて紹介する.このアルゴリズムのは, 1点符号に対する復号を行うものである.鍵方程式とよばれる式の解を生成し,それを用いて復号を行うものである.まず,その鍵方程式について定義する.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{鍵方程式}
+
+\begin{Def}
+$Q$を$F/K$の1次の素点とする.そのとき$\mathcal{L} (m Q) (m \in \mathbb{N} \cup \{ 0 \} )$の和集合を$R$と定義する.
+\[
+ R := \mathcal{L}(\infty Q) := \bigcup _{m = 0} ^ {\infty} \mathcal{L} (m Q).
+\]
+$\mathcal{L} (- \infty Q)$は$Q$のみにおいて極をもつ元の集合となる.また$\Omega _F (-mQ) (m \in \mathbb{N} \cup \{ 0\} )$の和集合を$\Omega _F(- \infty Q)$と定義する.
+\[
+ \Omega _F(- \infty Q) := \bigcup _{m = 0} ^ {\infty} \Omega _F (-mQ)
+\]
+$R$は$Q$のみにおいて極をもつ$F/K$の微分の集合となる.
+\end{Def}
+
+\begin{Def}[error locator]
+エラーベクトルを$e=(e_1, \cdots , e_n)$とする.このとき$e_k \neq 0$である全ての素点$P_k$において$f(P_k) = 0$となる$f \in R$を error locatorという.また,全てのerror locatorの集合は$R$のイデアルとなる.このイデアルを$I_e$と書き, error locatorイデアルという.
+\end{Def}
+
+\begin{Prop}
+$P, Q$を$F/K$の相異なる1次の素点とする.そのとき, $v_P(\omega _P) = v_Q(\omega _P) = -1 , res_P(\omega _P) = - res_Q(\omega _P) = 1$をみたし,かつ他の素点に極をもたない微分$\omega _P$が存在する.
+\end{Prop}
+
+\paragraph{} この$\omega _k$を用いてエラーの微分$\omega _e$を定義する. 
+
+\begin{Def}
+$Q$を$P_1, \cdots , P_n$のいずれとも異なる1次の素点とする.$\omega _k$を$v_k(\omega _k) = v_Q(\omega _k) = -1, res_k(\omega _k) = - res_Q(\omega _k) = 1$でかつ他の素点に極を持たない$F/K$の微分とする.このとき,エラーの微分$\omega _e$を以下で定義する.
+\[
+ \omega _e = \sum _{k=1} ^ n e_k \omega _k
+\]
+\end{Def}
+
+\paragraph{} この$\omega _e$を用いてエラーベクトルの各点$P_k$での値を評価することができる.
+
+\begin{Theo}
+$f\in F$を素点$P_k$で1位の零点をもつ元とする.このとき
+\[
+ \frac{f \omega _e}{df} (P_k) = e_k.
+\]
+この$f \omega _e$をerror evaluatorとよぶ.
+\label{Th:evaluation}
+\end{Theo}
+
+\begin{Theo}
+以下は同値
+\begin{itemize}
+\item[i)] $f \in I_e$
+\item[ii)] $f \omega _e \in \Omega _F(- \infty Q)$
+\end{itemize}
+\end{Theo}
+
+\begin{Def}[鍵方程式]
+$f \in R$と$\phi \in \Omega _F(- \infty Q)$が鍵方程式の解であるとは$f\omega _e = \phi$が成り立つことをいう.また$f \in R$と$\phi \in \Omega _F(- \infty Q)$が鍵方程式の$m$次の近似解であるとは$v_Q(f \omega _e - \phi ) \geq m$が成り立つことをいう.
+\end{Def}
+
+\paragraph{} O'Sullivanのアルゴリズムはこの鍵方程式の解error locator $f$とerror evaluator $\phi$を生成するものである.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{鍵方程式の解と近似解}
+
+\paragraph{} 鍵方程式の近似解がある次数を超えると,近似解ではなく解となるという命題,およびそれに必要な概念について述べる.
+
+\begin{Def}
+ $\Lambda$を$Q$の\rm{Weierstrass}半群とする.また$\Lambda ^c = \mathbb{Z} \backslash \Lambda$と定義する.
+\end{Def}
+
+\begin{Def}
+$f \in R \setminus I_e$に対して$\myspan f$と$\fail f$を以下で定義する.
+\begin{align*}
+ \myspan f & = min \{ c : \exists g \in \mathcal{L} (cQ) \; , \; S_e(fg) \neq 0 \} \\
+ \fail f & = - v_Q(f) + \myspan f
+\end{align*}
+また,　$f \in R$のとき$\myspan f$と$\fail f$は$\infty$であると定義する.
+\end{Def}
+
+\paragraph{}この$\myspan$と$\fail$を用いて集合$\Sigma $と$\Delta $を定義する.
+
+\begin{Def}
+$e$をエラーベクトル, $Q$を$F/K$の$1$次の素点とする.そのとき集合$\Sigma $と$\Delta $を以下で定義する.
+\begin{align*}
+\Sigma & := \{ s \in \Lambda : \; \exists f \in I_e ,-v_Q(f) = s \} \\
+\Delta & := \{ c \in \Lambda : \; \exists \in R \setminus I_e , \myspan g = c\}
+\end{align*}
+また,  $m \in \mathbb{Z}$として$\Sigma $と$\Delta $の近似$\Sigma _m$と$\Delta _m$を以下で定義する.
+\begin{align*}
+\Sigma _m & := \{ s \in \Lambda : \; \exists f \in I_e ,-v_Q(f) = s \; かつ\; \fail f > m\} \\
+\Delta _m & := \{ c \in \Lambda : \: \exists \in R \setminus I_e , \myspan g = c \; かつ \; \fail \leq m\}
+\end{align*}
+\end{Def}
+
+\begin{Def}
+$\Lambda $の部分集合$A$に対して${\rm min}A$と${\rm max}A$を以下で定義する.
+\begin{align*}
+\min A & := \{ a \in A ; \forall \lambda \in \Lambda \setminus \{0 \} , a - \lambda \notin A \}  \\
+\max A & := \{ a \in A ; \forall \lambda \in \Lambda \setminus \{0 \} , a + \lambda \notin A \}
+\end{align*}
+また,この定義を用いて
+\begin{align*}
+\sigma & := \min \Sigma \\
+\delta & := \max \Delta \\
+\end{align*}
+と定義する.また$\sigma $中の最大の整数を$s_{\max}$, $\delta $中の最大の整数を$c_{\max}$と定義する.
+\end{Def}
+
+\begin{Lem}
+$\Sigma $と$\Delta $, また$\Sigma _m$と$\Delta _m$は以下の性質を持つ
+\begin{itemize}
+\item[i)] $\Sigma $は元の和に関して閉じている.また$\Delta $も元の差が極位数であるとき差に関して閉じている.
+\item[ii)] $\Sigma $と$\Delta $は$\Lambda$を分割する.また各$m$において$\Sigma _m$と$\Delta _m$もまた$\Lambda $を分割する.
+\item[iii)] $\sigma $は$\Sigma $を生成する. 
+\end{itemize}
+\label{Lem:generator}
+\end{Lem}
+
+\paragraph{} 補題\ref{Lem:generator}によって集合$\{ f_s \in I_e: s \in \sigma , かつ -v_Q(f_s) = s \}$は$I_e$を生成する.よってこの集合はイデアル$I_e$の基底をなす.
+
+\begin{Prop}
+$f \in R$とする.そのとき次の2つの主張は同値となる.
+\begin{itemize}
+\item[i)] $\myspan f > r$
+\item[ii)] $f, \phi$ が鍵方程式のr次の近似解となるような $\phi \in \Omega (-\infty Q)$ が存在する.
+\end{itemize}
+\end{Prop}
+
+\begin{Prop}
+$f$が$\fail f > -v_Q(f) + c_{\max }$をみたすとき,すなわち$\myspan f > c_{\max }$となるとき$f$はerror locatorとなる.更に, $f$がerror locatorであり, $f$と$\phi $が鍵方程式の$2g -1$次の近似解ならば$f$と$\phi $は鍵方程式の解となる.
+\end{Prop}
+
+\begin{Prop}
+$m > 2 c_{\max}$ならば$\Sigma _m = \Sigma $となる
+\label{Pr:cmax}
+\end{Prop}
+
+\paragraph{} O'Sullivanのアルゴリズムは$m$を増加させながら$\Sigma _m$と$\Delta _m$を求め,そこから鍵方程式の近似解となる$f \in R$と$\phi \in \Omega (- \infty Q)$を生成するものである.以下の節においてその生成に用いられる関数と微分の級数展開について述べる.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{関数と微分の級数展開}
+
+\begin{Lem}
+$\gamma$を$\Lambda$に含まれる最小の正の整数とする.$i =0, \cdots , \gamma -1$に対して$\lambda _i$を$\lambda _i \equiv i \bmod \gamma$みたす最小の整数とする.このとき, $i =0, \cdots , \gamma -1$に対して$i \bmod \gamma$と合同な$\Lambda ^c$の最大の整数は$\lambda _i - \gamma $である.
+\label{Le:gamma}
+\end{Lem}
+
+\begin{Theo}
+$K$を完全体, $F/K$を代数関数体とする. $Q$をその1次の素点,$t$をその素元とする.そのとき集合$\{ z_u \in K \}_{u \in \mathbb{Z}}$と$\{ \zeta _v \in \Omega \}_{v \in \mathbb{Z}}$が以下をみたすように存在する.
+\begin{align*}
+ v_Q&(z_u) = -u \\
+ v_Q&(\zeta _v) = v -1 \\
+ v_Q&(z_u - t^{-u}) > -u \\
+ v_Q&(\zeta _v - t ^{v-1}dt ) > v - 1
+\end{align*}
+かつ$u \in \Lambda$と$v \in \Lambda ^c$ならば
+\begin{align*}
+ z_u & \in R \\
+ \zeta _v & \in \Omega _F(- \infty Q)
+\end{align*}
+が成り立つ.及び$u \in \mathbb{Z}$に対し
+\[
+ res_Q z_u \zeta _v = \begin{cases} 1 & u = v \\ 0 & u \neq v \end{cases}
+\]
+となる.
+更に$f \in F$と$\omega \in \Omega _F$は$z_u$と$\zeta _v$の級数として以下のように一意的に表現できる. $a_u , t_v \in K$として
+\begin{align*}
+ f & = \sum _{u \in \mathbb{Z}} a_u z_u \\
+ \omega & = \sum _{v \in \mathbb{Z}} t_v \zeta _v
+\end{align*}
+ただし, 任意の$u, v$を$u = \lambda _i + k \gamma , v = \lambda _i + k \gamma $としたとき
+\begin{align*}
+ z_u & = z_{\lambda _i} z_{\gamma }^k \\
+ \zeta _v & = \zeta _{\lambda _i - \gamma } z_{\gamma }^{-l -1}
+\end{align*}
+と定義する.
+\label{Th:series}
+\end{Theo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{近似解の生成}
+
+\begin{Def}
+$f \in F$の級数展開を$f = \sum _{u \in \mathbb{Z}} a_u z_u$とする. このとき$\sum _{u \in \Lambda } a_u z_u$を$f$の$R$部という.
+\end{Def}
+
+\begin{Prop}
+$\omega _e$をエラーの微分とする. $f\in R$に対し, $t_v \in K$を
+\[
+ f \omega _e = \sum _{v \in \mathbb{Z}} t_v \zeta _v
+\]
+をみたすように定める.すると
+\[
+ t_v = - S_e (\tilde{f}) \qquad (\tilde{f}はfz_vのR部)
+\]
+となる.
+\end{Prop}
+
+\begin{Def}
+$f\in R, f \omega _e \sum t_v \zeta _v$とする.任意の$p < \myspan f$に対して
+\[
+ \sum _{v \leq p} t_v \zeta _v
+\]
+を$f\omega _e$の$p$次近似という.また$c = \myspan f$とおいたとき, $t_c$を$f\omega _e$の不一致係数という.
+\end{Def}
+
+\begin{Def}
+$\phi = \sum _{v \in \Lambda ^c}  b_v \zeta _v$に対して, $\phi $の$p$次の切断$\bar{\phi }$を以下で定義する.
+\[
+ \bar{\phi } = \sum _{v \in \Lambda ^c , v \leq p} b_v \zeta _v
+\]
+\end{Def}
+
+\begin{Prop}
+$f\in R, c = \myspan f$, $\phi $を$f\omega _e$の$(c-1)$次近似, $f\omega _e$の不一致係数を$\alpha $とする.また$v \in \Lambda $に対して$\bar{ \phi z_v}$を$\phi z_v$の$(c-v-1)$次の切断とする.そのとき,もし$c-v$が空隙数ならば$\myspan f z_v > c -v$でかつ$f z_v \omega _e $の$(c-v)$次近似は$\bar{\phi z_v} + \alpha \zeta _{c-v}$である.もし$c-v$が極位数ならば$\myspan f z_v = c-v$でかつ$f z_v \omega _e$の不一致係数が$\alpha $であるなら$f z_v \omega _e$の$(c-v-1)$次近似は$\bar{\phi z_v}$である.
+\label{Pr:update}
+\end{Prop}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+\section{O'Sullivanのアルゴリズム}
+\label{computable}
+
+\paragraph{}O'Sullivanのアルゴリズムについて述べる.命題\ref{Pr:update}を繰り返し用いることによって鍵方程式の解を求めるアルゴリズムである.
+
+\paragraph{準備と仮定} 
+\begin{itemize}
+\item $P_1, \cdots , P_n, Q$を相異なる$F/K$の$1$次の素点とする.
+\item $D = P_1 + \cdots + P_n$を$F/K$の因子とする.
+\item $\Lambda $を$Q$の極位数の集合, $\Lambda ^c = \mathbb{Z} \setminus \Lambda $とする.
+\item $1$点符号を$C_{\Omega }(D, m^*Q), m^* \in \Lambda $とする.また復号に用いるその双対を$C_{\mathcal{L}} (D, m^*Q)$とする
+\item $R$を$Q$でのみ極をもつ$F$の元の集合と定義する. すなわち$R := \bigcup _{m=0} ^{\infty} \mathcal{L} (mQ)$
+\item $\{z_u\} _{u \in \mathbb{Z}}$と$\{ \zeta _v \} _{v \in \mathbb{Z}}$を定理\ref{Th:series}をみたすようにとる.
+\item 積$z_w z_v$と$z_w \zeta _v$の$\{z_u \} $と$\{ \zeta _u\} $による級数展開が計算可能であるとする. 
+\item $e \in K^n$をエラーベクトルとする.それに対応するerror locatorイデアルを$I_e$とする.
+\item $M \in \Lambda $をアルゴリズムの反復回数とする. $-1 \leq m \leq M$の範囲で$m$を$1$ずつ増やしながら反復する.
+\end{itemize}
+
+\paragraph{アルゴリズムに用いられる変数のデータ構造} 各$m$に対して用意すべき変数.
+\[
+ \begin{array}{lll}
+ \sigma _m \subset \Lambda & F_m : \sigma \rightarrow R & \phi _m : \sigma _m \rightarrow \Omega (-\infty Q) \\
+ \delta _m \subset \Lambda &  G_m : \delta \rightarrow R  & \psi _m : \delta _m \rightarrow \Omega (-\infty Q).
+ \end{array}
+\]
+
+\paragraph{一時変数} $1$度の反復の中でのみ使われる変数.
+\[
+ \alpha : \sigma _m \rightarrow k \qquad \delta ' \subset \Lambda
+\]
+
+\paragraph{初期化} $m=-1$に対して次の値で初期化する.
+\[
+ \sigma _{-1} = \{ 0\} \qquad F_{-1}(0) = 1\qquad \phi _{-1} (0) = 0 \qquad \delta _{-1} = \emptyset
+\]
+
+\paragraph{アルゴリズム}
+$m=0$から$M$まで以下のステップを反復する.
+\begin{itemize}
+\item[step 1.] 各$s\in \sigma _m$に対して$\tilde{f} $を$ F_{m-1}(s)z_{m-s}$のR部としたとき,以下のように値をセットする.
+\begin{itemize}
+\item[$\cdot $] $m \leq m^*$ または $m \in \Lambda ^c$のとき\\
+$\alpha (s) = S_e(\tilde{f})$
+
+\item[$\cdot $] $m > m^*$かつ$m \in \Lambda $のとき\\
+$S_e(\tilde{f} - z_m)$を求める.\\
+$s_m = S_e(\tilde{f} - z_m)$を多数決論理\footnote{p.\pageref{page:majjority voting}に後述する.}\label{mv}を用いて計算する.\\
+$\alpha (s) = S_e(\tilde{f} - z_m) + s_m$
+\end{itemize}
+
+\item[step 2.] $\sigma _m$と$\delta _m$を計算する.
+\begin{align*}
+ \delta ' & = \{ m-s : s\in \sigma _{m-1}, m-s \in \Lambda かつ \alpha(s) \neq 0 \} \\
+ \delta _m & = \max (\delta _m \cup \delta ') \\
+ \sigma _m & = \min \{ s\in \Lambda : \forall c \in \delta _m , c-s \notin \Lambda \}
+\end{align*}
+\item[step 3.] 各$c \in \delta _m$に対して$G_m(c)$と$\psi _m(c)$を以下のようにセットする.
+\begin{align*}
+G_m(c) & = \begin{cases} G_{m-1}(c) & c \in \delta _{m-1} \\ \alpha(m-c)^{-1} F_{m-1}(m-c) & c \notin \delta _{m-1} \end{cases} \\
+\psi _m (c) &  = \begin{cases} \psi _{m-1} (c) & c \in \delta _{m-1} \\ \alpha (m-1)^{-1} \phi _{m-c} (m-c) & c \notin \delta _{m-1}\end{cases}
+\end{align*}
+
+\item[step 4.] 各$t \in \sigma _m$に対して, $F_m(t)$と$\phi _m (t)$を以下のようにセットする.まず$s \in \sigma _{m-1}$と$a \in \Lambda$を$s+a=t$となるようにとり, $f$を$F_{m-1}(s)z_a$, $\phi $を$\phi _{m-1} (s) z_a$の$(m-t)$次の切断とする.
+
+\begin{itemize}
+\item[$\cdot $] $m-t$が空隙数であるとき,
+\begin{align*}
+F_m (t) & = f \\
+\phi _m (t) & = \phi + \alpha (s) \zeta _{m-t}
+\end{align*}
+とセットする.
+
+\item[$\cdot $] $m-t$が極位数でかつ$\alpha (s) = 0$のとき, $t=s$かつ$a=0$である.このとき
+\begin{align*}
+F_m (t) & = f \\
+\phi _m (t) & = \phi 
+\end{align*}
+とセットする.
+
+\item[$\cdot $] $m-t$が極位数でかつ$\alpha (s) \neq 0$のとき,	 $c - b = m -t$となる$c\in \delta _{m-1}$と$b \in \Lambda $を探し, $g$を$G_{m-1} (c) z_b$, $\psi $を$\psi _{m-1} (c) z_b$の$(m-s)$次の切断とする.そのとき	
+\begin{align*}
+F_m (t) & = f - \alpha (s) g \\
+\phi _m (t) & = \phi - \alpha (s) \psi
+\end{align*}
+とセットする.
+\end{itemize}
+
+\end{itemize}
+
+\begin{Theo}
+上述のアルゴリズムは$I_e$のグレブナー基底$\{ F_M(s) | s \in \sigma _M\}$とそれに対応する$\omega _e$との積を生成する. $s_{\max }$と$c_{\max }$をそれぞれ$\sigma $と$\delta $に含まれる最大の整数とし, $M = max \{ 2c_{\max }, s_{\max } + c_{\max} , s_{\max } + 2g -1\} $とするとアルゴリズムは$M$回の繰り返しで完了する.さらに,それぞれの$m$において以下が成り立つ.
+\begin{itemize}
+\item[i)] $\sigma _m = \min \Sigma _m$かつ$\delta _m = \max \Delta _m$
+\item[ii)] それぞれの$s \in \sigma _m$について, $-v_Q(F_m(s)) = s$かつ$f$の最高次の項の次数は$1$である.また$\fail F_m(s) > m$であり, $\phi _m(s)$は$F_m(s) \omega _e$の$(m-s)$次の近似となる.
+\item[iii)] それぞれの$c \in \delta _m$において$\myspan G_m(c) = c$かつ$\fail G_m (c) \leq m$である.また$\psi _m(c)$は$G_m (c) \omega _e$の$(c-1)$次の近似であり,かつその不一致係数は$1$となる.
+\end{itemize}
+また,任意の$e_k \neq 0$となる素点$P_k$に対して$F_M(s)$が$P_k$で$1$次の零点をもつような$s \in \sigma $が存在し,定理\ref{Th:evaluation}を用いて$e_k$を求めることができる.
+\end{Theo}
+
+\begin{Col}
+$s_{\min }$を$\sigma $の中の最小の整数とする.このアルゴリズムは$M=s_{\min } + c_{\max }$回の繰り返しで$Q$の極の次数が最小のerror locatorを生成する.また, $M = s_{\min } + max \{ c_{\max }, 2g -1\} $回の反復で対応するerror evaluatorを生成する.
+\end{Col}
+
+\paragraph{} 以上により, $M$を適当に取れば上述のアルゴリズムが復号を行うことが示された. $M$の具体的な評価については以下の命題を用いる.
+
+\begin{Prop}
+$w(e) \leq \tau$ならば
+\begin{align*}
+ c_{\max }  & \leq \tau + 2g -1 \\
+ s_{\min }   & \leq \tau + g \\
+ s_{\max }  & \leq \tau + 2g
+\end{align*}
+が成り立つ.
+\end{Prop}
+
+\paragraph{多数決論理} step2.において用いられている多数決論理とは$m$が$m^*$を超える場合におけるシンドローム(不明なシンドロームと呼ばれる)を求めるアルゴリズムである. $m$が$m^*$を超え, かつ$m \in \Lambda $である場合においては$C_{\Omega }(D, m^*Q)$と$C_{\mathcal{L}} (D, mQ)$が直交しているかどうかは不明である.そのため$-v_Q(f) = m$をみたす$f \in \mathcal{L}(mQ)$と$C_{\Omega }(D, m^*Q)$の符号語$c$とのシンドローム$S_c(f)$が$0$となることを理論的に保証することが出来ない.よって通常の方法では$S_e(f)$の値を求めることは不可能である.しかし,この場合においても多数決論理というアルゴリズムを用いることによって$S_e(f)$の値を求めることが可能となる.このアルゴリズムは$1$点符号の理論において非常に重要であるが,後の章で挙げる例においては必要がないので本論文では省略する.このアルゴリズムの詳細については\cite{Hoeholdt}等を参照されたい.\label{page:majjority voting}
