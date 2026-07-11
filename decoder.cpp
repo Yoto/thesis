@@ -1189,7 +1189,7 @@ int main()
 	}
 
 	// 表示
-	fout << "\\documentclass[11pt, a4j,fleqn]{jarticle}" << endl;
+	fout << "\\documentclass[11pt,fleqn]{ltjsarticle}" << endl;
 	fout << "\\usepackage{amsmath, amsfonts, amssymb}" << endl;
 	fout << "\\begin{document}" << endl;
 	

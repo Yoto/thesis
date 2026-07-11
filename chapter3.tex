@@ -6,7 +6,7 @@ $K$を体, $x$を$K$上超越的な任意の元とする. $K$の$x$による超�
 \end{Def}
 
 \begin{Def}
-次の2つの2つの性質をみたす環$\mathcal{O}$を関数体$F/K$の付値環という.
+次の2つの性質をみたす環$\mathcal{O}$を関数体$F/K$の付値環という.
 \begin{itemize}
 \item[i)] $K \subsetneqq \mathcal{O} \subsetneqq F$
 \item[ii)] 任意の $z\in F$に対して $z \in \mathcal{O}$又は$z^{-1} \in \mathcal{O}$.
@@ -17,7 +17,7 @@ $K$を体, $x$を$K$上超越的な任意の元とする. $K$の$x$による超�
 $\mathcal{O}$を関数体$F/K$の付値環とするとき,以下が成り立つ.
 \begin{itemize}
 \item[i)]  $\mathcal{O}$ は局所環であり, 唯一の極大イデアル$P = \mathcal{O} \setminus \mathcal{O}^*$をもつ. ($\mathcal{O}^*$は$\mathcal{O}$の単元全体)
-\item[ii)] $0$でない元$z \in F$に対して $z \in \mathcal{O} \Leftrightarrow z \notin \mathcal{O}$
+\item[ii)] $0$でない元$z \in F$に対して $z \in P \Leftrightarrow z^{-1} \notin \mathcal{O}$
 \end{itemize}
 \end{Prop}
 
@@ -26,7 +26,7 @@ $\mathcal{O}$ を関数体$F/K$の付値環, $P$をその唯一の極大イデ�
 \begin{itemize}
 \item[i)] $P$ は単項イデアルである.
 \item[ii)] もし$P = t \mathcal{O}$ならば任意の$0$でない元$z \in F$はある$n \in \mathbb{Z}$と$u\in \mathcal{O}^*$をもちいて$z=t^n u$と一意的に表現できる.
-\item[iii)]$\mathcal{O}$は単項イデアル整域である.特に$P = t \mathcal{O}$で${0} \neq I \subset \mathcal{O}$ならば$I = t^n \mathcal{O}, n\in \mathbb{N}$である.
+\item[iii)]$\mathcal{O}$は単項イデアル整域である.特に$P = t \mathcal{O}$で$\{ 0 \} \neq I \subset \mathcal{O}$ならば$I = t^n \mathcal{O}, n\in \mathbb{N}$である.
 \end{itemize}
 \end{Theo}
 
@@ -59,7 +59,7 @@ $P \in \mathbb{P}_F, z \in F$とする.
 \end{itemize}
 \end{Def}
 
-\paragraph{} $deg \; P = 1$のとき$[F_P: K] = 1$より$F_P = K$である.そのとき剰余類写像は$F$から$K\cup {\infty}$への写像となり, $z \in F$を
+\paragraph{} $deg \; P = 1$のとき$[F_P: K] = 1$より$F_P = K$である.そのとき剰余類写像は$F$から$K\cup \{ \infty \}$への写像となり, $z \in F$を
 \begin{eqnarray*}
  z := \left\{  
 \begin{array}{ccc}
@@ -68,7 +68,7 @@ $P \in \mathbb{P}_F, z \in F$とする.
  \end{array}\right.
 \end{eqnarray*}
 
-という写像としてみることができる.ここで$z \in \mathcal{O}_P$ならば$z(P) \in K$であり, $z^{-1} \in \mathcal{O}_P$ならば$z(P) = \infty$である.
+という写像としてみることができる.ここで$z \in \mathcal{O}_P$ならば$z(P) \in K$であり, $z \notin \mathcal{O}_P$ならば$z(P) = \infty$である.
 \begin{Def}
 $z \in F, P \in \mathbb{P}_F$とする.そのとき, $v_P(z) > 0$なる$P$を$z$の零点とよぶ.また, $v_P(z) < 0$なる$P$を$z$の極とよぶ. また$v_P(z) = m > 0$ならば$P$は$z$の$m$位の零点とよび, $v_P(z) = m < 0$ならば$m$位の極とよぶ.
 \end{Def}
@@ -166,7 +166,7 @@ $0$でない元$x \in F$に対して$x$の零因子$(x)_0$と極因子$(x)_{\inf
 \paragraph{} $\mathcal{L} (A)$は$K$上のベクトル空間となる.その次元を$dim \; A$と書く.
 
 \begin{Lem}
-2つの因子$A, A' \in \mathcal{D}_F$が同値であるとき, $\mathcal{L} (A) \simeq \mathcal{L} (A)$となる.
+2つの因子$A, A' \in \mathcal{D}_F$が同値であるとき, $\mathcal{L} (A) \simeq \mathcal{L} (A')$となる.
 \end{Lem}
 
 \begin{Def}
@@ -177,7 +177,7 @@ $F/K$の種数$g$を以下で定義する.
 \end{Def}
 
 \begin{Def}
-$P\in \mathbb{P}_F $とする.　このとき整数$n \geq 0$は$(x)_{\infty } = nP$となる$x \in F$が存在するとき極位数(pole number あるいはnon gap)という.またそのような$x$が存在しない時存在しないとき$n$を空隙数(gap numberあるいは単にgap)という.
+$P\in \mathbb{P}_F $とする.　このとき整数$n \geq 0$は$(x)_{\infty } = nP$となる$x \in F$が存在するとき極位数(pole number あるいはnon gap)という.またそのような$x$が存在しないとき$n$を空隙数(gap numberあるいは単にgap)という.
 \end{Def}
 
 \begin{Def}
@@ -252,13 +252,13 @@ $z$を分離元とする. このとき$dz \neq 0$であり,さらに全ての$\o
 \end{Prop}
 
 \begin{Def}
-$\Delta _F$が1次元$F-$加群であることより, $\omega _1 , \omega _2 \in F$の商$\omega _1 / \omega _2$を以下のように定義することが出来る. $\omega _2 \neq 0$として
+$\Delta _F$が1次元$F-$加群であることより, $\omega _1 , \omega _2 \in \Delta _F$の商$\omega _1 / \omega _2$を以下のように定義することが出来る. $\omega _2 \neq 0$として
 \[
  u = \frac{\omega _1}{\omega _2} : \Leftrightarrow \omega _1 = u \omega _2.
 \]
 \end{Def}
 
-\paragraph{} 特に$z \in F$が分離元で$y \in F$のとき,
+\paragraph{} 特に$x \in F$が分離元で$y \in F$のとき,
 \[
  \delta _x (y) = \frac{dy}{dx}
 \]
@@ -271,7 +271,7 @@ $\Delta _F$が1次元$F-$加群であることより, $\omega _1 , \omega _2 \in
 \section{P進完備化と留数}
 
 \begin{Def}
-$P$を$F/K$の素点とする. $F$の付値$v_P$に関する完備化を$F$の$P$進完備化という.また,$F$を完備化をを$\hat{F} _P$と書く.
+$P$を$F/K$の素点とする. $F$の付値$v_P$に関する完備化を$F$の$P$進完備化という.また,$F$の完備化を$\hat{F} _P$と書く.
 \end{Def}
 
 \begin{Theo}
