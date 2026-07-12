@@ -9,6 +9,8 @@
 #include <set>
 #include <algorithm>
 #include <string>
+#include <cstdio>
+#include <iterator>
 
 using namespace std;
 
@@ -251,9 +253,8 @@ F_8 y_power(F_8 a, int k)
 	if (k <= -1) {
 		return (F_8(1) / a) * y_power(a, k+1);
 	}
-	if (k >= 1) {
-		return a*y_power(a, k-1);
-	}
+	// k >= 1
+	return a * y_power(a, k-1);
 }
 
 //********************************************************************************************
@@ -273,6 +274,7 @@ F_8 Term::function(Point p) {
 	}
 
 	// u = lambda + 3*k を計算する. lambda の値は0,5,7のいずれか.
+	// (C++ では負数の % が負になり得るため case -1,-2 も扱う)
 	lambda = u % 3;
 	k = (u - lambda) / 3;
 	switch (lambda) {
@@ -285,11 +287,14 @@ F_8 Term::function(Point p) {
 	case 2:
 		lambda = 5;
 		k = k - 1;
+		break; // 修正: 以前は break がなく case -2 に落ちていた
 	case -2:
+		// u ≡ 1 (mod 3) の負の代表 (例: u=-2 → 7+3*(-3))
 		lambda = 7;
 		k = k - 3;
 		break;
 	case -1:
+		// u ≡ 2 (mod 3) の負の代表 (例: u=-1 → 5+3*(-2))
 		lambda = 5;
 		k = k - 2;
 		break;
@@ -298,11 +303,13 @@ F_8 Term::function(Point p) {
 	// z_u = z_{lambda} (z_3)^k なのでlambdaの値で処理を分岐
 	switch (lambda) {
 	case 0:
-		return y_power(p.y, k);
+		return a * y_power(p.y, k);
 	case 7:
-		return p.x * p.x * p.y * y_power(p.y, k);
+		return a * p.x * p.x * p.y * y_power(p.y, k);
 	case 5:
-		return p.x * p.y * y_power(p.y, k);
+		return a * p.x * p.y * y_power(p.y, k);
+	default:
+		return F_8(0);
 	}
 }
 
@@ -707,13 +714,14 @@ Differential Differential::operator *(Term term)
 		l1 = l1 - 3;
 		break;
 	case -1:
-		lambda2 = 5;
+		// 修正: 以前は lambda2 = 5 と誤って書いていた
+		lambda1 = 5;
 		l1 = l1 - 2;
 		break;
 	}
 
 	for (i = diff.begin(); i != diff.end(); i++) {
-		// temp_p2 を空にする
+		// temp_d2 を空にする
 		temp_d2.diff.clear();
 
 		// v = lambda2+ 3*l2 を計算する. lambda2 の値は0,5,7のいずれか.
@@ -1022,7 +1030,7 @@ string show_F_8_vector(vector<F_8> vec)
     if (i == 0) {
       temp_s += (*itr_f8).show();
       i=1;
-      itr_f8++;
+      // 修正: 以前はここで itr_f8++ しており要素を1つ飛ばしていた
       continue;
     }
     temp_s += ", " + (*itr_f8).show();
@@ -1137,7 +1145,7 @@ int main()
 	// Data structures
 	//==========================================================================================
 	int m; // 反復に用いる変数 実際は-1 \leq m \leq M だが内部的に 0 \leq m \leq M+1と表現
-	int M = 13; // 反復の上限
+	int M = 20; // 反復の上限 (重み2程度まで十分)
 	vector< Point > P; // 符号に使う23個の有理点の集合
 	vector< F_8 > error; // エラーベクトル
 	map<int, set<int> > sigma; // \sigma \subset \Lambda
@@ -1168,8 +1176,6 @@ int main()
 	Differential temp_diff;
 	Point temp_point;
 	set<int> temp_set_int;
-	insert_iterator<set<int, less<int>, allocator<int> > > 
-		res_ins(temp_set_int, temp_set_int.begin());
 	map<int, Polynomial> temp_map_poly;
 	map<int, Differential> temp_map_diff;
 	vector<Point>::iterator itr_point;
@@ -1321,10 +1327,11 @@ int main()
 
 		//---------------------------------------------------------------------------------- 
 		//delta _m を生成
+		// δ_m = max(δ_{m-1} ∪ δ')
+		// 修正: insert_iterator を clear 後に再利用すると無効化されるためやめた
 		//----------------------------------------------------------------------------------
-		temp_set_int.clear();
-		set_union(delta[m-1].begin(), delta[m-1].end(),
-			delta_prime.begin(), delta_prime.end(), res_ins);
+		temp_set_int = delta[m-1];
+		temp_set_int.insert(delta_prime.begin(), delta_prime.end());
 		delta.insert(make_pair(m, maxA(temp_set_int)));
 		temp_set_int.clear();
 
@@ -1383,13 +1390,17 @@ int main()
 			else {
 				//----------------------------------------------
 				//G_m(c)を生成
+				// G_m(c) = α(m-c)^{-1} F_{m-1}(m-c)
 				//----------------------------------------------
 				G[m].insert(make_pair(c, F[m-1][m-c] * (F_8(1)/alpha[m-c])));
 
 				//----------------------------------------------
 				//\psi _m(c)を生成
+				// 修正: 論文 step3 どおり φ_{m-1}(m-c) を用いる
+				// (以前は誤って ψ_{m-1}(m-c) を参照していた)
+				// ψ_m(c) = α(m-c)^{-1} φ_{m-1}(m-c)
 				//----------------------------------------------
-				psi[m].insert(make_pair(c, psi[m-1][m-c] * (F_8(1)/alpha[m-c])));
+				psi[m].insert(make_pair(c, phi[m-1][m-c] * (F_8(1)/alpha[m-c])));
 			}
 
 			// 表示
@@ -1414,17 +1425,26 @@ int main()
 		phi.insert(make_pair(m, temp_map_diff));
 
 		//----------------------------------------------------------------------------------
-		// s+a=t をみたす s \in \delta _{m-1}と a \in \Lambda を探す
+		// s+a=t をみたす s \in σ_{m-1} と a \in Λ を探す
+		// a=0 (すなわち t ∈ σ_{m-1}) を優先する
 		//----------------------------------------------------------------------------------
 		for (itr_int = sigma[m].begin(); itr_int != sigma[m].end(); itr_int++) {
 			t = (*itr_int);
 			flag = 0;
-			for (itr_int2 = sigma[m-1].begin(); itr_int2 != sigma[m-1].end(); itr_int2++) {
-				s = (*itr_int2);
-				a = t - s;
-				if (InLambda(a)) {
-					flag = 1;
-					break;
+			// まず a=0 が可能か確認
+			if (sigma[m-1].count(t) == 1) {
+				s = t;
+				a = 0;
+				flag = 1;
+			}
+			else {
+				for (itr_int2 = sigma[m-1].begin(); itr_int2 != sigma[m-1].end(); itr_int2++) {
+					s = (*itr_int2);
+					a = t - s;
+					if (InLambda(a)) {
+						flag = 1;
+						break;
+					}
 				}
 			}
 			//エラー処理(aが見つからなかった時)
@@ -1509,13 +1529,22 @@ int main()
 			// m-t がnongapで alpha(s) != 0 の場合
 			//----------------------------------------------------------------------------------
 			else {
+				// c - b = m - t となる c ∈ δ_{m-1}, b ∈ Λ を探す
+				// b=0 (すなわち m-t ∈ δ_{m-1}) を優先する
 				flag = 0;
-				for (itr_int2 = delta[m-1].begin(); itr_int2 != delta[m-1].end(); itr_int2++) {
-					c = (*itr_int2);
-					b =  - m + t + c;
-					if (InLambda(b)) {
-						flag = 1;
-						break;
+				if (delta[m-1].count(m - t) == 1) {
+					c = m - t;
+					b = 0;
+					flag = 1;
+				}
+				else {
+					for (itr_int2 = delta[m-1].begin(); itr_int2 != delta[m-1].end(); itr_int2++) {
+						c = (*itr_int2);
+						b = c - (m - t);
+						if (InLambda(b)) {
+							flag = 1;
+							break;
+						}
 					}
 				}
 				if (flag == 0) {
@@ -1599,14 +1628,24 @@ int main()
 
 	fout << "\\begin{align*}" << endl;
 	fout << "\\sigma _{M} &= " << show_set_int(sigma[M]) << "\\\\" << endl;
-	cout << "sigma _{M} = " << show_set_int(sigma[M]) << endl;
+	fout << "\\delta _{M} &= " << show_set_int(delta[M]) << "\\\\" << endl;
+	cout << "sigma_M = " << show_set_int(sigma[M]) << endl;
+	cout << "delta_M = " << show_set_int(delta[M]) << endl;
 
 	for (itr_int = sigma[M].begin(); itr_int != sigma[M].end(); itr_int++) {
 		fout << "F_{M}(" << (*itr_int) << ") &= " << F[M][(*itr_int)].show() << "\\\\" << endl;
-		cout << "F_{M}(" << (*itr_int) << ") = " << F[M][(*itr_int)].show() << endl;
+		cout << "F_M(" << (*itr_int) << ") = " << F[M][(*itr_int)].show() << endl;
 	}
 
-	for (itr_point = P.begin(); itr_point != P.end(); itr_point++) {
+	// error locator イデアルの共通零点 = エラー位置
+	fout << "\\end{align*}" << endl;
+	fout << "Error locations (common zeros of $F_M(s)$):\\\\" << endl;
+	cout << "Error locations (common zeros of F_M):" << endl;
+
+	vector<int> err_idx;
+	vector<Point> err_pts;
+	i = 0;
+	for (itr_point = P.begin(); itr_point != P.end(); itr_point++, i++) {
 		flag = 0;
 		for (itr_int = sigma[M].begin(); itr_int != sigma[M].end(); itr_int++) {
 			if ( ! F[M][(*itr_int)].function((*itr_point)).IsZero() ){
@@ -1615,11 +1654,92 @@ int main()
 			}
 		}
 		if (flag == 0) {
-			fout << (*itr_point).show() << endl;
-			cout << (*itr_point).show() << endl;
+			err_idx.push_back(i);
+			err_pts.push_back(*itr_point);
+			fout << "$P_{" << (i+1) << "} = " << (*itr_point).show() << "$\\\\" << endl;
+			cout << "P_" << (i+1) << " = " << (*itr_point).show() << endl;
 		}
 	}
-	fout << "\\end{align*}" << endl;
+	if (err_idx.empty()) {
+		fout << "(none found)\\\\" << endl;
+		cout << "(none found)" << endl;
+	}
+
+	//------------------------------------------------------------------------
+	// エラー値の復元:
+	// 位置 j_1,...,j_t が分かれば, 十分多くの f について
+	//   sum_r e_{j_r} f(P_{j_r}) = S_e(f)
+	// を解き e を求める (標数2のガウス消去).
+	//------------------------------------------------------------------------
+	if (!err_idx.empty()) {
+		int t_err = (int)err_idx.size();
+		// 方程式に使う基底関数 z_u (u ∈ Λ, 個数 >= t)
+		vector<int> basis_u;
+		for (int u = 0; (int)basis_u.size() < t_err + 3; u++) {
+			if (InLambda(u)) {
+				basis_u.push_back(u);
+			}
+		}
+		int n_eq = (int)basis_u.size();
+
+		// 拡大係数行列 A[n_eq][t_err+1]: 右辺がシンドローム
+		vector<vector<F_8> > A(n_eq, vector<F_8>(t_err + 1, F_8(0)));
+		for (int row = 0; row < n_eq; row++) {
+			Term basis_term(1, basis_u[row]);
+			for (int col = 0; col < t_err; col++) {
+				A[row][col] = basis_term.function(err_pts[col]);
+			}
+			A[row][t_err] = Syndrome(P, error, basis_term);
+		}
+
+		// ガウス消去 (部分ピボット)
+		int rank = 0;
+		vector<int> pivot_col(t_err, -1);
+		for (int col = 0; col < t_err && rank < n_eq; col++) {
+			int piv = -1;
+			for (int row = rank; row < n_eq; row++) {
+				if (!A[row][col].IsZero()) {
+					piv = row;
+					break;
+				}
+			}
+			if (piv < 0) {
+				continue;
+			}
+			swap(A[rank], A[piv]);
+			F_8 inv = F_8(1) / A[rank][col];
+			for (int j = col; j <= t_err; j++) {
+				A[rank][j] = A[rank][j] * inv;
+			}
+			for (int row = 0; row < n_eq; row++) {
+				if (row == rank || A[row][col].IsZero()) {
+					continue;
+				}
+				F_8 factor = A[row][col];
+				for (int j = col; j <= t_err; j++) {
+					A[row][j] = A[row][j] + factor * A[rank][j];
+				}
+			}
+			pivot_col[col] = rank;
+			rank++;
+		}
+
+		vector<F_8> recovered(t_err, F_8(0));
+		for (int col = 0; col < t_err; col++) {
+			if (pivot_col[col] >= 0) {
+				recovered[col] = A[pivot_col[col]][t_err];
+			}
+		}
+
+		fout << "Recovered error values:\\\\" << endl;
+		cout << "Recovered error values:" << endl;
+		for (int r = 0; r < t_err; r++) {
+			fout << "$e_{" << (err_idx[r] + 1) << "} = " << recovered[r].show()
+				<< "$\\quad (true: " << error[err_idx[r]].show() << ")\\\\" << endl;
+			cout << "e_" << (err_idx[r] + 1) << " = " << recovered[r].show()
+				<< "  (true: " << error[err_idx[r]].show() << ")" << endl;
+		}
+	}
 
 	fout << "\\end{document}" << endl;
 	//ファイルを閉じる

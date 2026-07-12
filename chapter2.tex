@@ -1,16 +1,16 @@
 \paragraph{}以下,符号がどのように誤りを訂正するかについて,概略を説明する.
 
 \begin{Def}
-$a = (a_1, \cdots a_n), b = (b_1, \cdots , b_n) \in \mathbb{F}_q $に対して
+$a = (a_1, \cdots , a_n), b = (b_1, \cdots , b_n) \in \mathbb{F}_q ^n$に対して
 \[
 d(a,b) := |\{ i; a_i\neq b_i \} |
 \]
-を$\mathbb{F}_q ^n$上のハミング距離という. ($\mathbb{F}_q$は位数qの有限体)
+を$\mathbb{F}_q ^n$上のハミング距離という. ($\mathbb{F}_q$は位数$q$の有限体)
 \end{Def}
-\paragraph{} この関数$d$は$\mathbb{F}_q$上の距離となる.また, 元$a \in \mathbb{F}_q$の重さ
+\paragraph{} この関数$d$は$\mathbb{F}_q ^n$上の距離となる.また, 元$a \in \mathbb{F}_q ^n$の重さ
 $w(a)$を
 \[
- w(a) := d(a, 0) = | \{ a_i; a_i \neq 0 \} |
+ w(a) := d(a, 0) = | \{ i; a_i \neq 0 \} |
 \]
 と定義する.
 
@@ -43,15 +43,15 @@ $C$を$\mathbb{F}_q$上の$[n,k]$符号とする. $C$の基底を行に並べた
 
 \paragraph{} $G$を$C$の生成行列, $u_1, \cdots ,u_k$を$G$の各行(すなわち$C$の基底)とすると,
 \[
- C = \{ a G = a_1 u_1 + a_2 u_2 + \cdots + a_k u_k | a = (a_1, a_2, \cdots , a_k) \in \mathbb{F}_q ^n\}
+ C = \{ a G = a_1 u_1 + a_2 u_2 + \cdots + a_k u_k | a = (a_1, a_2, \cdots , a_k) \in \mathbb{F}_q ^k\}
 \]
-となる.また, $C$の標準内積を以下で定める.\\
+となる.また, $\mathbb{F}_q ^n$の標準内積を以下で定める.\\
 \begin{Def}
-$a=(a_1, a_2, \cdots ,a_n), b=(b_1, b_2, \cdots ,b_n) \in \mathbb{F}_q$に対して
+$a=(a_1, a_2, \cdots ,a_n), b=(b_1, b_2, \cdots ,b_n) \in \mathbb{F}_q ^n$に対して
 \[
  \langle a, b\rangle := \sum ^{n} _{i=1} a_i b_i
 \]
-を$C$の標準内積という.
+を$\mathbb{F}_q ^n$の標準内積という.
 \end{Def}
 
 \paragraph{} 上で定義した標準内積による$C$の直交補空間$C^{\perp }$は$C$の双対であり,定義より$C^{\perp }$もまた符号となる. $C$が$[n,k]$符号ならば$C^{\perp }$は$[n, n-k]$符号である.
@@ -64,7 +64,7 @@ $a=(a_1, a_2, \cdots ,a_n), b=(b_1, b_2, \cdots ,b_n) \in \mathbb{F}_q$に対し
 \[
  C = \{ u \in \mathbb{F}_q^n | H\cdot u^t = 0\}
 \]
-となる.よってパリティ検査行列を用いることにより,元$u \in \mathbb{F} _q$が$C$の符号語であるかどうか判定することが出来る.
+となる.よってパリティ検査行列を用いることにより,元$u \in \mathbb{F} _q ^n$が$C$の符号語であるかどうか判定することが出来る.
 
 \begin{Prop}[Singleton bound]
 $[n,k,d]$符号$C$に対して,
