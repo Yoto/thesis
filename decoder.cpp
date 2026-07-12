@@ -1,13 +1,11 @@
-#pragma warning(disable : 4786) //mapを使う際に識別子が長すぎるという警告を出さない
-#pragma warning(disable : 4715) //値を返さないコントロールパスを警告しない
-#pragma warning(disable : 4101) //ローカル変数が使われない場合の警告を出さない
-
 #include <iostream>
 #include <fstream>
 #include <vector>
 #include <map>
 #include <set>
 #include <algorithm>
+#include <cstdio>
+#include <stdexcept>
 #include <string>
 
 using namespace std;
@@ -108,6 +106,10 @@ F_8 F_8::operator *(F_8 b)
 //********************************************************************************************
 F_8 F_8::operator /(F_8 b)
 {
+	if (b.IsZero()) {
+		throw domain_error("division by zero in F_8");
+	}
+
 	// 1 の場合
 	if (b.a == 1) {
 		return *this;
@@ -242,18 +244,16 @@ public:
 //********************************************************************************************
 F_8 y_power(F_8 a, int k)
 {
-	if (a.IsZero()) {
-		return F_8(0);
-	}
 	if (k == 0) {
 		return F_8(1);
 	}
-	if (k <= -1) {
+	if (a.IsZero()) {
+		return F_8(0);
+	}
+	if (k < 0) {
 		return (F_8(1) / a) * y_power(a, k+1);
 	}
-	if (k >= 1) {
-		return a*y_power(a, k-1);
-	}
+	return a*y_power(a, k-1);
 }
 
 //********************************************************************************************
@@ -267,9 +267,10 @@ F_8 Term::function(Point p) {
 	if (u == 0) {
 		return a;
 	}
-	// 点P_23=(1:0:0) すなわち無限遠点での項の値を定義
+	// 点P_22=(1:0:0) すなわち無限遠点での項の値を定義
 	if (p.z == 0) {
-		return 0;
+		// z_7=x^2y はP_22で1、その他の正のnongap基底は0となる.
+		return (u == 7) ? a : F_8(0);
 	}
 
 	// u = lambda + 3*k を計算する. lambda の値は0,5,7のいずれか.
@@ -285,6 +286,7 @@ F_8 Term::function(Point p) {
 	case 2:
 		lambda = 5;
 		k = k - 1;
+		break;
 	case -2:
 		lambda = 7;
 		k = k - 3;
@@ -298,12 +300,14 @@ F_8 Term::function(Point p) {
 	// z_u = z_{lambda} (z_3)^k なのでlambdaの値で処理を分岐
 	switch (lambda) {
 	case 0:
-		return y_power(p.y, k);
+		return a * y_power(p.y, k);
 	case 7:
-		return p.x * p.x * p.y * y_power(p.y, k);
+		return a * p.x * p.x * p.y * y_power(p.y, k);
 	case 5:
-		return p.x * p.y * y_power(p.y, k);
+		return a * p.x * p.y * y_power(p.y, k);
 	}
+
+	throw logic_error("invalid series index");
 }
 
 //********************************************************************************************
@@ -707,7 +711,7 @@ Differential Differential::operator *(Term term)
 		l1 = l1 - 3;
 		break;
 	case -1:
-		lambda2 = 5;
+		lambda1 = 5;
 		l1 = l1 - 2;
 		break;
 	}
@@ -1022,10 +1026,10 @@ string show_F_8_vector(vector<F_8> vec)
     if (i == 0) {
       temp_s += (*itr_f8).show();
       i=1;
-      itr_f8++;
-      continue;
     }
-    temp_s += ", " + (*itr_f8).show();
+	else {
+		temp_s += ", " + (*itr_f8).show();
+	}
   }
   temp_s += " )";
 
@@ -1162,7 +1166,7 @@ int main()
 	Differential phi2, psi2;
 
 	// 内部的に使われる変数
-	int i,j,k;
+	int i,j;
 	int flag; //フラグ
 	Polynomial temp_poly;
 	Differential temp_diff;
@@ -1389,7 +1393,7 @@ int main()
 				//----------------------------------------------
 				//\psi _m(c)を生成
 				//----------------------------------------------
-				psi[m].insert(make_pair(c, psi[m-1][m-c] * (F_8(1)/alpha[m-c])));
+				psi[m].insert(make_pair(c, phi[m-1][m-c] * (F_8(1)/alpha[m-c])));
 			}
 
 			// 表示
